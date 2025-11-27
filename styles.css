@@ -19,3 +19,6 @@ body {
 .card {
   border-radius: 10px;
 }
+input, select {
+    border-radius: 6px;
+}

@@ -21,9 +21,10 @@ createApp({
     const checkout = reactive({ name: "", phone: "" });
     const errors = reactive({ name: null, phone: null });
 
+    // Computed property that handles search-as-you-type and sorting logic
     const displayedLessons = computed(() => {
       let arr = lessons.value.slice();
-
+    // Search filter
       if (search.value.trim() !== "") {
         const q = search.value.toLowerCase();
         arr = arr.filter(l =>
@@ -33,7 +34,7 @@ createApp({
           String(l.space).toLowerCase().includes(q)
         );
       }
-
+    //Sorting Logic
       arr.sort((a, b) => {
         let va = a[sortAttr.value];
         let vb = b[sortAttr.value];

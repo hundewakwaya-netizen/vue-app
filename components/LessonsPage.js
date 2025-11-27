@@ -1,4 +1,5 @@
 // components/LessonsPage.js
+// Component responsible for displaying and sorting lessons
 export default {
   props: {
     lessons: Array,

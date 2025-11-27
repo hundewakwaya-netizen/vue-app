@@ -1,4 +1,5 @@
-// api.js
+// API helper functions for GET, POST, and PUT requests to backend
+// Used throughout the Vue app for connecting to the Express.js server
 // Set this to your real backend later, e.g. "https://your-app.onrender.com"
 export const API_BASE = "";
 

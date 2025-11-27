@@ -1,4 +1,5 @@
 // components/CartPage.js
+// Shopping cart page with checkout form and validation
 export default {
   props: {
     cart: Array,

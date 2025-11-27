@@ -22,3 +22,6 @@ body {
 input, select {
     border-radius: 6px;
 }
+header {
+    margin-bottom: 20px;
+}

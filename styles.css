@@ -16,3 +16,6 @@ body {
   opacity: 0.5;
   pointer-events: none;
 }
+.card {
+  border-radius: 10px;
+}

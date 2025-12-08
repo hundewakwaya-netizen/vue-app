@@ -106,9 +106,15 @@ createApp({
       cart.value.reduce((sum, item) => sum + item.price * item.qty, 0)
     );
 
-    function submitOrder() {
+        function submitOrder() {
+      // run existing validation
       validate();
-      if (disableCheckout.value) return;
+
+      // ❌ If invalid, show clear message and DO NOT hit backend
+      if (disableCheckout.value) {
+        alert("Invalid order: name, phone and at least one lesson are required.");
+        return;
+      }
 
       const payload = {
         name: checkout.name,
@@ -116,6 +122,7 @@ createApp({
         items: cart.value.map(c => ({ id: c._id, qty: c.qty }))
       };
 
+      // ✅ Call backend – no more local simulation
       postOrder(payload)
         .then(() => {
           // After successful order, update spaces with PUT
@@ -127,18 +134,18 @@ createApp({
           return Promise.all(puts);
         })
         .then(() => {
-          alert("Order submitted (server).");
+          alert("Order submitted via backend.");
           cart.value = [];
           checkout.name = "";
           checkout.phone = "";
         })
-        .catch(() => {
-          alert("Order simulated locally (no backend).");
-          cart.value = [];
-          checkout.name = "";
-          checkout.phone = "";
+        .catch((err) => {
+          console.error("Order failed:", err);
+          alert("Order could not be processed by the server. Please try again.");
+          // ⚠️ IMPORTANT: we do NOT clear the cart here
         });
     }
+
 
     onMounted(() => {
       getLessons()
